@@ -1,0 +1,63 @@
+{
+  "src/assets/fonts/Manrope-Bold.woff2": {
+    "file": "assets/fonts/Manrope-Bold-DCHE4BLK.woff2",
+    "src": "src/assets/fonts/Manrope-Bold.woff2"
+  },
+  "src/assets/fonts/Manrope-Medium.woff2": {
+    "file": "assets/fonts/Manrope-Medium-E77pS6Wk.woff2",
+    "src": "src/assets/fonts/Manrope-Medium.woff2"
+  },
+  "src/assets/fonts/Manrope-Regular.woff2": {
+    "file": "assets/fonts/Manrope-Regular-C81PMO2T.woff2",
+    "src": "src/assets/fonts/Manrope-Regular.woff2"
+  },
+  "src/assets/fonts/Onest-Bold.woff2": {
+    "file": "assets/fonts/Onest-Bold-HbYdXNV7.woff2",
+    "src": "src/assets/fonts/Onest-Bold.woff2"
+  },
+  "src/assets/fonts/Onest-Medium.woff2": {
+    "file": "assets/fonts/Onest-Medium-ByFvc4ad.woff2",
+    "src": "src/assets/fonts/Onest-Medium.woff2"
+  },
+  "src/assets/fonts/Onest-Regular.woff2": {
+    "file": "assets/fonts/Onest-Regular-Cx59JA6o.woff2",
+    "src": "src/assets/fonts/Onest-Regular.woff2"
+  },
+  "src/assets/img/therapy1.webp": {
+    "file": "assets/img/therapy1-DHToXhiL.webp",
+    "src": "src/assets/img/therapy1.webp"
+  },
+  "src/assets/img/therapy2.webp": {
+    "file": "assets/img/therapy2-BES4oVqo.webp",
+    "src": "src/assets/img/therapy2.webp"
+  },
+  "src/assets/img/therapy3.webp": {
+    "file": "assets/img/therapy3-CvvoBrrm.webp",
+    "src": "src/assets/img/therapy3.webp"
+  },
+  "src/assets/img/therapy4.webp": {
+    "file": "assets/img/therapy4-Dg6kA4nS.webp",
+    "src": "src/assets/img/therapy4.webp"
+  },
+  "src/js/scripts.js": {
+    "file": "assets/js/main-DZ0hVGUy.js",
+    "name": "main",
+    "src": "src/js/scripts.js",
+    "isEntry": true,
+    "css": [
+      "assets/css/main-Bo6uRrRZ.css"
+    ],
+    "assets": [
+      "assets/fonts/Onest-Regular-Cx59JA6o.woff2",
+      "assets/fonts/Onest-Bold-HbYdXNV7.woff2",
+      "assets/fonts/Onest-Medium-ByFvc4ad.woff2",
+      "assets/fonts/Manrope-Bold-DCHE4BLK.woff2",
+      "assets/fonts/Manrope-Medium-E77pS6Wk.woff2",
+      "assets/fonts/Manrope-Regular-C81PMO2T.woff2",
+      "assets/img/therapy1-DHToXhiL.webp",
+      "assets/img/therapy2-BES4oVqo.webp",
+      "assets/img/therapy3-CvvoBrrm.webp",
+      "assets/img/therapy4-Dg6kA4nS.webp"
+    ]
+  }
+}
