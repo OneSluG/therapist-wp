@@ -1,0 +1,832 @@
+This file is a merged representation of a subset of the codebase, containing specifically included files and files not matching ignore patterns, combined into a single document by Repomix.
+The content has been processed where empty lines have been removed.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Only files matching these patterns are included: AGENTS.md, src/**/*, package.json, vite.config.*, *.html, **/*.php
+- Files matching these patterns are excluded: **/*.svg, **/*.test.*, **/*.spec.*
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Empty lines have been removed from all files
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+src/
+  assets/
+    fonts/
+      .gitkeep
+    img/
+      .gitkeep
+      team-img1.jpg
+      team-img2.jpg
+      team-img3.jpg
+      team-img4.jpg
+    svg/
+      .gitkeep
+  js/
+    modules/
+      .gitkeep
+    scripts.js
+  styles/
+    blocks/
+      _footer.scss
+      _header.scss
+    _config.scss
+    _fonts.scss
+    _globals.scss
+    _media.scss
+    _mixins.scss
+    _normalize.scss
+    _utils.scss
+    _variables.scss
+    styles.scss
+AGENTS.md
+functions.php
+index.html
+index.php
+package.json
+vite.config.js
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="src/assets/fonts/.gitkeep">
+
+</file>
+
+<file path="src/assets/img/.gitkeep">
+
+</file>
+
+<file path="src/assets/svg/.gitkeep">
+
+</file>
+
+<file path="src/js/modules/.gitkeep">
+
+</file>
+
+<file path="src/js/scripts.js">
+import "@/styles/styles.scss";
+import "virtual:svg-icons-register";
+console.log("Шаблон успешно запущен!");
+</file>
+
+<file path="src/styles/blocks/_footer.scss">
+@use "../config" as *;
+</file>
+
+<file path="src/styles/blocks/_header.scss">
+@use "../config" as *;
+</file>
+
+<file path="src/styles/_config.scss">
+@forward "variables";
+@forward "mixins";
+@forward "media";
+</file>
+
+<file path="src/styles/_fonts.scss">
+
+</file>
+
+<file path="src/styles/_globals.scss">
+@use "config" as *;
+body {
+	font-size: 18px;
+	font-family: var(--font-family-base);
+	font-weight: 400;
+	line-height: 1.28;
+	color: var(--color-dark);
+	background-color: var(--color-light);
+	overflow-x: hidden;
+}
+a,
+button,
+input,
+textarea,
+svg * {
+	transition-duration: var(--transition-duration);
+}
+a {
+	text-decoration: none;
+	color: inherit;
+}
+h1 {
+	@include fluid-text(60, 43);
+}
+h2 {
+	@include fluid-text(40, 36);
+}
+h3 {
+	@include fluid-text(30, 26);
+}
+h4 {
+	@include fluid-text(20, 18);
+}
+h1,
+h2,
+h3,
+h4 {
+	font-weight: 500;
+}
+</file>
+
+<file path="src/styles/_media.scss">
+$desktop-above: 1281px;
+$desktop: 1280px;
+$tablet-above: 1024px;
+$tablet: 1023px;
+$mobile-above: 768px;
+$mobile: 767px;
+$mobile-s-above: 361px;
+$mobile-s: 360px;
+@mixin desktop-above {
+	@media (min-width: $desktop-above) {
+		@content;
+	}
+}
+@mixin desktop {
+	@media (max-width: $desktop) {
+		@content;
+	}
+}
+@mixin tablet-above {
+	@media (min-width: $tablet-above) {
+		@content;
+	}
+}
+@mixin tablet {
+	@media (max-width: $tablet) {
+		@content;
+	}
+}
+@mixin mobile-above {
+	@media (min-width: $mobile-above) {
+		@content;
+	}
+}
+@mixin mobile {
+	@media (max-width: $mobile) {
+		@content;
+	}
+}
+@mixin mobile-s-above {
+	@media (min-width: $mobile-s-above) {
+		@content;
+	}
+}
+@mixin mobile-s {
+	@media (max-width: $mobile-s) {
+		@content;
+	}
+}
+@mixin hover {
+	@media (hover: hover) {
+		&:hover {
+			@content;
+		}
+	}
+	@media (hover: none) {
+		&:active {
+			@content;
+		}
+	}
+}
+</file>
+
+<file path="src/styles/_mixins.scss">
+@use "sass:math";
+@mixin fluid-text($max: 48, $min: 16) {
+	font-size: clamp(#{$min}px, #{math.div($max, 1440) * 100}vw, #{$max}px);
+}
+@mixin reset-link {
+	color: inherit;
+	&,
+	&:hover {
+		text-decoration: none;
+	}
+}
+@mixin reset-button {
+	padding: 0;
+	background-color: transparent;
+	border: none;
+}
+@mixin flex-center($isInline: false) {
+	@if $isInline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+	justify-content: center;
+	align-items: center;
+}
+@mixin abs-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+}
+@mixin square($size) {
+	width: $size;
+	aspect-ratio: 1;
+}
+@mixin visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	border: 0;
+	padding: 0;
+	white-space: nowrap;
+	clip-path: inset(100%);
+	clip: rect(0 0 0 0);
+	overflow: hidden;
+}
+</file>
+
+<file path="src/styles/_normalize.scss">
+/**
+  Нормализация блочной модели
+ */
+*,
+::before,
+::after {
+	box-sizing: border-box;
+}
+/**
+  Убираем внутренние отступы слева тегам списков,
+  у которых есть атрибут class
+ */
+:where(ul, ol):where([class]) {
+	padding-left: 0;
+}
+/**
+  Убираем внешние отступы body и двум другим тегам,
+  у которых есть атрибут class
+ */
+body,
+:where(blockquote, figure, fieldset):where([class]) {
+	margin: 0;
+}
+/**
+  Убираем внешние отступы вертикали нужным тегам,
+  у которых есть атрибут class
+ */
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl):where([class]) {
+	margin-block: 0;
+}
+:where(dd[class]) {
+	margin-left: 0;
+}
+:where(fieldset[class]) {
+	padding: 0;
+	border: none;
+}
+/**
+  Убираем стандартный маркер маркированному списку,
+  у которого есть атрибут class
+ */
+:where(ul[class]) {
+	list-style: none;
+}
+:where(address[class]) {
+	font-style: normal;
+}
+/**
+  Обнуляем вертикальные внешние отступы параграфа,
+  объявляем локальную переменную для внешнего отступа вниз,
+  чтобы избежать взаимодействие с более сложным селектором
+ */
+p {
+	--paragraphMarginBottom: 24px;
+	margin-block: 0;
+}
+/**
+  Внешний отступ вниз для параграфа без атрибута class,
+  который расположен не последним среди своих соседних элементов
+ */
+p:where(:not([class]):not(:last-child)) {
+	margin-bottom: var(--paragraphMarginBottom);
+}
+/**
+  Упрощаем работу с изображениями и видео
+ */
+img,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+/**
+  Наследуем свойства шрифт для полей ввода
+ */
+input,
+textarea,
+select,
+button {
+	font: inherit;
+}
+html {
+	/**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+	height: 100%;
+	/**
+    Убираем скачок интерфейса по горизонтали
+    при появлении / исчезновении скроллбара
+   */
+	scrollbar-gutter: stable;
+	/**
+    Плавный скролл
+   */
+	scroll-behavior: smooth;
+}
+body {
+	/**
+    Пригодится в большинстве ситуаций
+    (когда, например, нужно будет "прижать" футер к низу сайта)
+   */
+	min-height: 100%;
+	/**
+    Унифицированный интерлиньяж
+   */
+	line-height: 1.5;
+}
+/**
+  Нормализация высоты элемента ссылки при его инспектировании в DevTools
+ */
+a:where([class]) {
+	display: inline-flex;
+}
+/**
+  Курсор-рука при наведении на элемент
+ */
+button,
+label {
+	cursor: pointer;
+}
+/**
+  Убирает серую подсветку при тапе на мобильных устройствах (iOS/Android)
+ */
+button {
+	-webkit-tap-highlight-color: transparent;
+}
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут fill со значением 'none' или начинается с 'url')
+ */
+:where([fill]:not([fill="none"], [fill^="url"])) {
+	fill: currentColor;
+}
+/**
+  Приводим к единому цвету svg-элементы
+  (за исключением тех, у которых уже указан
+  атрибут stroke со значением 'none')
+ */
+:where([stroke]:not([stroke="none"], [stroke^="url"])) {
+	stroke: currentColor;
+}
+/**
+  Чиним баг задержки смены цвета при взаимодействии с svg-элементами
+ */
+svg * {
+	transition-property: fill, stroke;
+}
+svg * [fill] {
+	fill: currentColor;
+}
+svg * [stroke] {
+	stroke: currentColor;
+}
+/**
+  Приведение рамок таблиц в классический 'collapse' вид
+ */
+:where(table) {
+	border-collapse: collapse;
+	border-color: currentColor;
+}
+/**
+  Удаляем все анимации и переходы для людей,
+  которые предпочитают их не использовать
+ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+</file>
+
+<file path="src/styles/_utils.scss">
+@use "config" as *;
+.visually-hidden {
+  @include visually-hidden;
+}
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  margin-inline: auto;
+  padding-inline: var(--container-padding-x);
+}
+.hidden-mobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+.visible-mobile {
+  @include mobile-above {
+    display: none !important;
+  }
+}
+.hidden-x {
+  overflow-x: hidden;
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--icon-size, 1em);
+  height: var(--icon-size, 1em);
+  color: currentColor;
+  pointer-events: none;
+}
+</file>
+
+<file path="src/styles/_variables.scss">
+:root {
+	--container-width: 1280px;
+	--container-padding-x: 35px;
+	--container-max-width: calc(
+		var(--container-width) + var(--container-padding-x) * 2
+	);
+	--font-family-base: sans-serif;
+	--color-dark: #000000;
+	--color-light: #ffffff;
+	--transition-duration: 0.2s;
+}
+</file>
+
+<file path="src/styles/styles.scss">
+@use "normalize";
+@use "fonts";
+@use "config";
+@use "utils";
+@use "globals";
+@use "blocks/header";
+@use "blocks/footer";
+</file>
+
+<file path="AGENTS.md">
+# AGENTS.md — Правила разработки проекта
+
+## 1. Стек и архитектура сборки
+
+- **Сборщик:** Vite (режим статики по умолчанию и `--mode wp` для последующей интеграции в WordPress).
+- **Страницы (MPA):** Все `.html` файлы лежат в корне проекта (`index.html`, `catalog.html`, `product.html`) и подхватываются сборщиком автоматически.
+- **Точка входа:** В каждом HTML-файле подключается только `<script type="module" src="./src/js/scripts.js" defer></script>` (стили импортируются внутри него).
+- **Алиасы путей:** `@` -> `src/`, `@img` -> `src/assets/img/`, `@svg` -> `src/assets/svg/`.
+
+## 2. Правила SCSS и стилей
+
+- **Модульная система:** Использовать только современный синтаксис `@use` и `@forward` (`@import` запрещен).
+- **Блоки и секции:** Каждый крупный блок или секция выносится в отдельный паршал в `src/styles/blocks/_имя-блока.scss` и подключается в `src/styles/styles.scss`.
+- **Конфиг в блоках:** Первой строкой каждого нового файла в `src/styles/blocks/` обязательно писать `@use "../config" as *;`.
+- **Переменные и шрифты:** Все цвета, отступы, радиусы и шрифты задавать как CSS-переменные в `src/styles/_variables.scss` (в `:root`).
+- **Адаптив и миксины:** Использовать строго готовые миксины из `_media.scss` (`@include desktop`, `@include tablet`, `@include mobile`, `@include mobile-s`, `@include hover`) и `_mixins.scss` (`@include fluid-text(max, min)`, `@include flex-center`, `@include visually-hidden`).
+- **Утилитарные классы:** Использовать уже готовые классы из `_utils.scss`: `.container`, `.visually-hidden`, `.hidden-mobile`, `.visible-mobile`, `.icon`.
+- **Методология:** Строгий БЭМ для классов (`.catalog-card`, `.catalog-card__title`, `.catalog-card--featured`).
+
+## 3. Работа с графикой и SVG
+
+- **Изображения:** Класть в `src/assets/img/` и подключать в HTML через `/src/assets/img/filename.ext`. Всегда указывать `width`, `height` и `loading="lazy"` (кроме первого экрана — там `fetchpriority="high"`).
+- **SVG-иконки:** Класть в `src/assets/svg/`. Плагин автоматически вырезает `fill`/`stroke` и ставит `currentColor`. В HTML выводить строго через спрайт с классом `.icon`:
+  ```html
+  <svg class="icon" aria-hidden="true">
+    <use href="#icon-имя-файла"></use>
+  </svg>
+  ```
+  (Если иконка лежит в подпапке `src/assets/svg/ui/arrow.svg`, её ID будет `#icon-ui-arrow`).
+
+## 4. Правила JavaScript
+
+- Весь интерактив (фильтры каталога, табы, модальные окна, слайдеры) делить на ES-модули в `src/js/modules/` и импортировать в `src/js/scripts.js`.
+- Писать на чистом нативном JS (ES6+) без jQuery.
+- Учитывать будущую интеграцию с WordPress: не завязывать критическую верстку на жестко захардкоженный в JS HTML, если этот блок будет редактироваться из админки (исключение — динамическая фильтрация/рендер каталога на этапе статики).
+
+## 5. Протокол ответа и формат кода (Обязательно к исполнению)
+
+1. **Никаких сокращений:** Категорически запрещено писать `// остальной код без изменений` или `...`. Выдавать либо полный код нового файла, либо четкий, однозначный фрагмент с указанием, куда его вставить.
+2. **Заголовки файлов:** Перед каждым блоком кода указывать точный путь к файлу от корня проекта:
+   `// FILE: src/styles/blocks/_catalog.scss`
+3. **План и самопроверка:**
+   - В начале ответа: 2–3 пункта плана, какие файлы будут созданы или изменены.
+   - Перед выводом кода проверить: подключен ли новый `.scss` файл в `styles.scss`, добавлено ли `@use "../config" as *;` в начало блока, корректны ли пути к картинкам и соблюден ли адаптив до `360px` (`mobile-s`).
+</file>
+
+<file path="functions.php">
+<?php
+function theme_enqueue_vite_assets() {
+    $dev_server  = 'http://localhost:5173';
+    $entry_point = 'src/js/scripts.js'; // Должен совпадать с input в vite.config.js
+    $is_dev      = false;
+    // Проверяем, запущен ли dev-сервер Vite на порту 5173
+    $handle = @fsockopen('localhost', 5173, $errno, $errstr, 0.1);
+    if ($handle) {
+        $is_dev = true;
+        fclose($handle);
+    }
+    if ($is_dev) {
+        // Режим разработки (HMR)
+        wp_enqueue_script('vite-client', $dev_server . '/@vite/client', [], null, true);
+        wp_enqueue_script('theme-main', $dev_server . '/' . $entry_point, [], null, true);
+    } else {
+        // Продакшн-режим: читаем манифест из папки dist
+        $manifest_path = get_template_directory() . '/dist/.vite/manifest.json';
+        if (file_exists($manifest_path)) {
+            $manifest = json_decode(file_get_contents($manifest_path), true);
+            $entry    = $manifest[$entry_point] ?? null;
+            if ($entry) {
+                // 1. Подключаем собранный JS-файл
+                if (!empty($entry['file'])) {
+                    wp_enqueue_script(
+                        'theme-main',
+                        get_template_directory_uri() . '/dist/' . $entry['file'],
+                        [],
+                        null,
+                        true
+                    );
+                }
+                // 2. Подключаем собранные CSS-файлы
+                if (!empty($entry['css'])) {
+                    foreach ($entry['css'] as $index => $css_file) {
+                        wp_enqueue_style(
+                            'theme-style-' . $index,
+                            get_template_directory_uri() . '/dist/' . $css_file,
+                            [],
+                            null
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+add_action('wp_enqueue_scripts', 'theme_enqueue_vite_assets');
+// Добавляем атрибут type="module" для скриптов Vite
+add_filter('script_loader_tag', function ($tag, $handle, $src) {
+    if (in_array($handle, ['vite-client', 'theme-main'], true)) {
+        return '<script type="module" src="' . esc_url($src) . '"></script>';
+    }
+    return $tag;
+}, 10, 3);
+add_action('after_setup_theme', function () {
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('html5', ['search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script']);
+});
+</file>
+
+<file path="index.html">
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<script type="module" src="./src/js/scripts.js" defer></script>
+	</head>
+	<body>
+		<img
+			src="/src/assets/img/team-img1.jpg"
+			alt=""
+			width="100"
+			height="100"
+			loading="lazy"
+		/>
+	</body>
+</html>
+</file>
+
+<file path="index.php">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="./src/js/scripts.js" defer></script>
+  </head>
+  <body>
+    <img src="dist/assets/img/team-img1.jpg" alt="" width="" height="" loading="lazy">
+  </body>
+</html>
+</file>
+
+<file path="package.json">
+{
+  "name": "kitchen-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "dev:wp": "vite --mode wp",
+    "build:wp": "vite build --mode wp",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
+    "pack": "npx repomix"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.2.0",
+    "sass-embedded": "^1.83.0",
+    "sharp": "^0.33.5",
+    "svgo": "^3.3.2",
+    "vite": "^6.0.0",
+    "vite-plugin-full-reload": "^1.2.0",
+    "vite-plugin-image-optimizer": "^1.1.8",
+    "vite-plugin-svg-icons": "^2.0.1"
+  }
+}
+</file>
+
+<file path="vite.config.js">
+import { defineConfig } from "vite";
+import { resolve, parse } from "path";
+import fs from "fs";
+import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import { createSvgIconsPlugin } from "vite-plugin-svg-icons";
+import FullReload from "vite-plugin-full-reload";
+// Автоматически собираем все .html файлы из корня (для режима статики)
+function getHtmlInputs() {
+	const files = fs.readdirSync(__dirname);
+	const inputs = {};
+	for (const file of files) {
+		if (file.endsWith(".html")) {
+			const name = parse(file).name;
+			inputs[name] = resolve(__dirname, file);
+		}
+	}
+	return inputs;
+}
+export default defineConfig(({ mode }) => {
+	// Проверяем, запущен ли Vite в режиме WordPress (--mode wp)
+	const isWp = mode === "wp";
+	return {
+		// Для статики и GitHub Pages нужен относительный путь './', для WP — стандартный '/'
+		base: isWp ? "/" : "./",
+		resolve: {
+			alias: {
+				"@": resolve(__dirname, "src"),
+				"@img": resolve(__dirname, "src/assets/img"),
+				"@svg": resolve(__dirname, "src/assets/svg"),
+			},
+		},
+		plugins: [
+			// Перезагрузка страницы при изменении PHP (активна только в режиме WP)
+			isWp && FullReload(["**/*.php"]),
+			// Сборка SVG-спрайта из src/assets/svg
+			createSvgIconsPlugin({
+				iconDirs: [resolve(process.cwd(), "src/assets/svg")],
+				symbolId: "icon-[dir]-[name]",
+				svgoOptions: {
+					plugins: [
+						{
+							name: "removeAttrs",
+							params: {
+								attrs: ["fill", "stroke"],
+							},
+						},
+						{
+							name: "addAttributesToSVGElement",
+							params: {
+								attributes: [{ fill: "currentColor" }],
+							},
+						},
+					],
+				},
+			}),
+			// Оптимизация изображений
+			ViteImageOptimizer({
+				test: /\.(jpe?g|png|gif|tiff|webp|svg|avif)$/i,
+				includePublic: false, // В WP папка public обычно не используется (сейчас изменил на true, default: !isWp)
+				logStats: true,
+				jpg: { quality: 80 },
+				jpeg: { quality: 80 },
+				png: { quality: 80 },
+				webp: { quality: 80 },
+				avif: { quality: 75 },
+				svg: {
+					multipass: true,
+					plugins: [
+						{
+							name: "preset-default",
+							params: {
+								overrides: {
+									removeViewBox: false,
+									cleanupIds: false,
+								},
+							},
+						},
+						"removeDimensions",
+					],
+				},
+			}),
+		].filter(Boolean), // Убираем false из массива плагинов, если isWp === false
+		// Настройки сервера разработки
+		server: isWp
+			? {
+					// Настройки для связки с LocalWP (kitchen.local)
+					host: "localhost",
+					port: 5173,
+					strictPort: true,
+					cors: true,
+					origin: "http://localhost:5173",
+					hmr: {
+						host: "localhost",
+						protocol: "ws",
+					},
+				}
+			: {
+					// Настройки для обычной вёрстки HTML
+					port: 5173,
+					open: true,
+				},
+		build: {
+			outDir: resolve(__dirname, "dist"),
+			emptyOutDir: true,
+			manifest: isWp, // Генерируем dist/.vite/manifest.json только для WordPress
+			cssMinify: true,
+			rollupOptions: {
+				// Для WP точкой входа служит scripts.js, для статики — все .html из корня
+				input: isWp
+					? { main: resolve(__dirname, "src/js/scripts.js") }
+					: getHtmlInputs(),
+				output: {
+					entryFileNames: "assets/js/[name]-[hash].js",
+					chunkFileNames: "assets/js/[name]-[hash].js",
+					assetFileNames: (assetInfo) => {
+						const name = assetInfo.name || "";
+						if (/\.(woff2?|ttf|otf|eot)$/i.test(name)) {
+							return "assets/fonts/[name]-[hash][extname]";
+						}
+						if (/\.css$/i.test(name)) {
+							return "assets/css/[name]-[hash][extname]";
+						}
+						if (/\.(png|jpe?g|gif|svg|webp|avif|ico)$/i.test(name)) {
+							return "assets/img/[name]-[hash][extname]";
+						}
+						return "assets/[name]-[hash][extname]";
+					},
+				},
+			},
+		},
+	};
+});
+</file>
+
+</files>
