@@ -1,0 +1,13 @@
+{
+  "output": {
+    "filePath": "repomix-output.xml",
+    "style": "xml",
+    "removeComments": false,
+    "removeEmptyLines": true
+  },
+  "include": ["AGENTS.md", "src/**/*", "package.json", "vite.config.*", "*.html", "**/*.php"],
+  "ignore": {
+    "useGitignore": true,
+    "customPatterns": ["**/*.svg", "**/*.test.*", "**/*.spec.*"]
+  }
+}

@@ -1,0 +1,171 @@
+@use "../config" as *;
+
+.services {
+  padding-block: 88px;
+  background-color: var(--color-light);
+
+  @include tablet {
+    padding-block: 64px;
+  }
+
+  @include mobile {
+    padding-block: 48px;
+  }
+
+  &__header {
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: 56px;
+    text-align: center;
+
+    @include mobile {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 12px;
+    color: var(--color-dark);
+  }
+
+  &__subtitle {
+    font-size: rem(16);
+    line-height: 1.5;
+    color: var(--color-gray);
+
+    @include mobile {
+      font-size: rem(15);
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+
+    @include desktop {
+      gap: 20px;
+    }
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+
+    @include mobile {
+      display: block;
+      grid-row: auto;
+    }
+  }
+
+  &__card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--transition-duration),
+      box-shadow var(--transition-duration);
+
+    @include hover {
+      transform: translateY(-4px);
+    }
+
+    @include mobile {
+      display: flex;
+      flex-direction: column;
+      grid-row: auto;
+    }
+  }
+
+  &__card-top {
+    --card-overlay: linear-gradient(180deg, rgba(224, 242, 254, 0.1) 0%, rgba(224, 242, 254, 0.95) 65%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 152px;
+    padding: 24px;
+    background: var(--card-overlay), linear-gradient(135deg, #e0f2fe 0%, #cffafe 100%);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &--diagnostics {
+      background-image: var(--card-overlay), url("../assets/img/therapy1.webp");
+    }
+
+    &--therapy {
+      background-image: var(--card-overlay), url("../assets/img/therapy2.webp");
+    }
+
+    &--group {
+      background-image: var(--card-overlay), url("../assets/img/therapy3.webp");
+    }
+
+    &--crisis {
+      background-image: var(--card-overlay), url("../assets/img/therapy4.webp");
+    }
+
+    @include mobile {
+      min-height: auto;
+    }
+
+    @include mobile-s {
+      padding: 20px;
+    }
+  }
+
+  &__icon-wrapper {
+    @include flex-center;
+    @include square(44px);
+    border-radius: 50%;
+    background-color: var(--color-light);
+    color: var(--color-primary);
+    box-shadow: 0 2px 8px rgba(17, 24, 39, 0.06);
+
+    .icon {
+      --icon-size: 22px;
+    }
+  }
+
+  &__card-title {
+    font-size: rem(17);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-dark);
+  }
+
+  &__card-body {
+    padding: 24px;
+    background-color: var(--color-light);
+
+    @include mobile-s {
+      padding: 20px;
+    }
+  }
+
+  &__card-text {
+    font-size: rem(14);
+    line-height: 1.6;
+    color: var(--color-gray);
+  }
+}

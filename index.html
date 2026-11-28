@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindCare Clinic — Психологическая и психиатрическая помощь</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" src="./src/js/scripts.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <span class="header__logo-icon">
+            <svg class="icon" aria-hidden="true">
+              <use href="#icon-logo"></use>
+            </svg>
+          </span>
+          <span>MindCare Clinic</span>
+        </a>
+
+        <nav class="header__nav" id="header-nav" data-nav aria-label="Основная навигация">
+          <ul class="header__menu">
+            <li class="header__menu-item">
+              <a class="header__menu-link" href="#hero">Главная</a>
+            </li>
+            <li class="header__menu-item">
+              <a class="header__menu-link" href="#about">О нас</a>
+            </li>
+            <li class="header__menu-item">
+              <a class="header__menu-link" href="#services">Услуги</a>
+            </li>
+            <li class="header__menu-item">
+              <a class="header__menu-link" href="#testimonials">Отзывы</a>
+            </li>
+            <li class="header__menu-item">
+              <a class="header__menu-link" href="#contact">Контакты</a>
+            </li>
+          </ul>
+          <button class="button button--primary visible-mobile" type="button" data-modal-open="appointment-modal">Записаться на приём</button>
+        </nav>
+
+        <div class="header__actions">
+          <button class="button button--primary button--sm hidden-mobile" type="button" data-modal-open="appointment-modal">Записаться на приём</button>
+          <button class="header__burger" type="button" data-burger aria-controls="header-nav" aria-expanded="false" aria-label="Открыть меню">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <h1 class="hero__title">Ваше ментальное здоровье имеет значение</h1>
+            <p class="hero__description">Профессиональная психиатрическая и психологическая помощь в безопасной, доброжелательной атмосфере. Мы здесь, чтобы поддержать вас на пути к внутреннему равновесию.</p>
+
+            <div class="hero__actions">
+              <button class="button button--primary" type="button" data-modal-open="appointment-modal">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-calendar"></use>
+                </svg>
+                <span>Записаться на консультацию</span>
+              </button>
+              <a class="button button--outline" href="#about">Узнать больше</a>
+            </div>
+
+            <ul class="hero__features">
+              <li class="hero__feature-item">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check-circle"></use>
+                </svg>
+                <span>Лицензированные специалисты</span>
+              </li>
+              <li class="hero__feature-item">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-check-circle"></use>
+                </svg>
+                <span>Полная конфиденциальность</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero__media">
+            <div class="hero__image-wrapper">
+              <img class="hero__image" src="/src/assets/img/hero-img1.webp" alt="Специалист клиники MindCare Clinic" width="520" height="520" fetchpriority="high" />
+            </div>
+
+            <div class="hero__badge">
+              <span class="hero__badge-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-award"></use>
+                </svg>
+              </span>
+              <div class="hero__badge-text">
+                <strong class="hero__badge-title">Более 15 лет опыта</strong>
+                <span class="hero__badge-subtitle">Нам доверяют 10 000+ пациентов</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="benefits" id="benefits">
+        <div class="container">
+          <header class="benefits__header">
+            <h2 class="benefits__title">Почему выбирают нашу клинику</h2>
+            <p class="benefits__subtitle">Мы оказываем комплексную помощь в сфере ментального здоровья с индивидуальным подходом к каждому пациенту</p>
+          </header>
+
+          <ul class="benefits__list">
+            <li class="benefits__item">
+              <div class="benefits__icon-wrapper">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-user-check"></use>
+                </svg>
+              </div>
+              <h3 class="benefits__item-title">Опытные специалисты</h3>
+              <p class="benefits__item-text">Наша команда лицензированных психиатров и психотерапевтов обладает многолетним опытом для вашей эффективной поддержки.</p>
+            </li>
+
+            <li class="benefits__item">
+              <div class="benefits__icon-wrapper">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-clock"></use>
+                </svg>
+              </div>
+              <h3 class="benefits__item-title">Гибкое расписание</h3>
+              <p class="benefits__item-text">Записывайтесь на приём в удобное для вас время, включая вечерние часы и выходные дни.</p>
+            </li>
+
+            <li class="benefits__item">
+              <div class="benefits__icon-wrapper">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-shield"></use>
+                </svg>
+              </div>
+              <h3 class="benefits__item-title">Безопасно и конфиденциально</h3>
+              <p class="benefits__item-text">Ваша приватность — наш главный приоритет. Все консультации проходят строго конфиденциально и безопасно.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="container about__inner">
+          <div class="about__media">
+            <div class="about__image-wrapper">
+              <img class="about__image" src="/src/assets/img/about-img1.webp" alt="Консультация психотерапевта в MindCare Clinic" width="540" height="405" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="about__content">
+            <h2 class="about__title">О клинике MindCare Clinic</h2>
+
+            <div class="about__text">
+              <p>Основанная в 2008 году, клиника MindCare Clinic занимает передовые позиции в области психиатрической и психологической помощи, предлагая пациентам бережное лечение, основанное на принципах доказательной медицины.</p>
+              <p>Наша мультидисциплинарная команда специализируется на терапии депрессии, тревожных расстройств, ПТСР, биполярного расстройства и других состояний. Мы придерживаемся комплексного подхода, сочетая медикаментозную поддержку, психотерапию и бережную коррекцию образа жизни.</p>
+            </div>
+
+            <dl class="about__stats">
+              <div class="about__stat-item">
+                <dt class="about__stat-value">10 000+</dt>
+                <dd class="about__stat-label">Пациентов получили помощь</dd>
+              </div>
+              <div class="about__stat-item">
+                <dt class="about__stat-value">15+</dt>
+                <dd class="about__stat-label">Лет успешной работы</dd>
+              </div>
+              <div class="about__stat-item">
+                <dt class="about__stat-value">25+</dt>
+                <dd class="about__stat-label">Опытных специалистов</dd>
+              </div>
+              <div class="about__stat-item">
+                <dt class="about__stat-value">98%</dt>
+                <dd class="about__stat-label">Довольных пациентов</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="services" id="services">
+        <div class="container">
+          <header class="services__header">
+            <h2 class="services__title">Наши услуги</h2>
+            <p class="services__subtitle">Комплексная помощь в сфере ментального здоровья, адаптированная под ваши задачи</p>
+          </header>
+
+          <ul class="services__list">
+            <li class="services__item">
+              <article class="services__card">
+                <div class="services__card-top services__card-top--diagnostics">
+                  <span class="services__icon-wrapper">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-brain"></use>
+                    </svg>
+                  </span>
+                  <h3 class="services__card-title">Психиатрическая диагностика</h3>
+                </div>
+                <div class="services__card-body">
+                  <p class="services__card-text">Комплексная оценка состояния для постановки точного диагноза и составления индивидуального плана лечения.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="services__item">
+              <article class="services__card">
+                <div class="services__card-top services__card-top--therapy">
+                  <span class="services__icon-wrapper">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-heart"></use>
+                    </svg>
+                  </span>
+                  <h3 class="services__card-title">Терапия и консультирование</h3>
+                </div>
+                <div class="services__card-body">
+                  <p class="services__card-text">Индивидуальная, парная и семейная психотерапия с использованием научно обоснованных подходов.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="services__item">
+              <article class="services__card">
+                <div class="services__card-top services__card-top--group">
+                  <span class="services__icon-wrapper">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-users"></use>
+                    </svg>
+                  </span>
+                  <h3 class="services__card-title">Групповая терапия</h3>
+                </div>
+                <div class="services__card-body">
+                  <p class="services__card-text">Поддерживающие групповые сессии для обмена опытом, взаимной поддержки и совместного восстановления.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="services__item">
+              <article class="services__card">
+                <div class="services__card-top services__card-top--crisis">
+                  <span class="services__icon-wrapper">
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#icon-shield"></use>
+                    </svg>
+                  </span>
+                  <h3 class="services__card-title">Кризисная помощь</h3>
+                </div>
+                <div class="services__card-body">
+                  <p class="services__card-text">Оперативная поддержка и профессиональное вмешательство в острых и кризисных эмоциональных состояниях.</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="testimonials" id="testimonials">
+        <div class="container">
+          <header class="testimonials__header">
+            <h2 class="testimonials__title">Отзывы наших пациентов</h2>
+            <p class="testimonials__subtitle">Реальные истории людей, которым мы помогли на пути к гармоничному ментальному здоровью</p>
+          </header>
+
+          <div class="testimonials__slider" data-testimonials-slider>
+            <div class="testimonials__viewport">
+              <div class="testimonials__track" data-testimonials-track>
+                <article class="testimonials__slide" data-testimonials-slide>
+                  <div class="testimonials__avatar" aria-hidden="true">АС</div>
+                  <blockquote class="testimonials__quote">«Помощь, которую я получила в клинике MindCare Clinic, изменила мою жизнь. Специалисты невероятно чуткие, тактичные и по-настоящему заботятся о вашем состоянии. Я наконец-то снова чувствую себя собой».</blockquote>
+                  <div class="testimonials__author">
+                    <cite class="testimonials__author-name">Анна Смирнова</cite>
+                    <span class="testimonials__author-meta">Пациент клиники с 2022 года</span>
+                  </div>
+                </article>
+
+                <article class="testimonials__slide" data-testimonials-slide>
+                  <div class="testimonials__avatar" aria-hidden="true">МК</div>
+                  <blockquote class="testimonials__quote">«Долго не решался обратиться к психотерапевту, но уже после первой встречи почувствовал облегчение. Грамотный подбор терапии и поддержка помогли мне справиться с тревогой и вернуть уверенность».</blockquote>
+                  <div class="testimonials__author">
+                    <cite class="testimonials__author-name">Михаил Ковалёв</cite>
+                    <span class="testimonials__author-meta">Пациент клиники с 2023 года</span>
+                  </div>
+                </article>
+
+                <article class="testimonials__slide" data-testimonials-slide>
+                  <div class="testimonials__avatar" aria-hidden="true">ЕВ</div>
+                  <blockquote class="testimonials__quote">«Очень спокойная, безопасная атмосфера и внимательное отношение без осуждения. Удобно, что можно выбрать вечернее время приёма после работы. Искренне благодарна команде клиники».</blockquote>
+                  <div class="testimonials__author">
+                    <cite class="testimonials__author-name">Елена Волкова</cite>
+                    <span class="testimonials__author-meta">Пациент клиники с 2024 года</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="testimonials__controls">
+              <button class="testimonials__arrow testimonials__arrow--prev" type="button" data-testimonials-prev aria-label="Предыдущий отзыв">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-arrow-right"></use>
+                </svg>
+              </button>
+              <button class="testimonials__arrow testimonials__arrow--next" type="button" data-testimonials-next aria-label="Следующий отзыв">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-arrow-right"></use>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="container contact__inner" id="appointment">
+          <div class="contact__info">
+            <h2 class="contact__title">Свяжитесь с нами</h2>
+            <p class="contact__subtitle">Готовы сделать первый шаг? Напишите или позвоните нам — мы поможем подобрать специалиста и удобное время приёма.</p>
+
+            <ul class="contact__list">
+              <li class="contact__item">
+                <span class="contact__icon-wrapper">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-phone"></use>
+                  </svg>
+                </span>
+                <div class="contact__item-content">
+                  <strong class="contact__item-label">Телефон</strong>
+                  <a class="contact__item-value" href="tel:+74951234567">+7 (495) 123-45-67</a>
+                  <span class="contact__item-note">Пн–Пт: 8:00 – 20:00</span>
+                </div>
+              </li>
+
+              <li class="contact__item">
+                <span class="contact__icon-wrapper">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-mail"></use>
+                  </svg>
+                </span>
+                <div class="contact__item-content">
+                  <strong class="contact__item-label">Электронная почта</strong>
+                  <a class="contact__item-value" href="mailto:contact@mindcareclinic.ru">contact@mindcareclinic.ru</a>
+                  <span class="contact__item-note">Отвечаем в течение 24 часов</span>
+                </div>
+              </li>
+
+              <li class="contact__item">
+                <span class="contact__icon-wrapper">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#icon-map-pin"></use>
+                  </svg>
+                </span>
+                <div class="contact__item-content">
+                  <strong class="contact__item-label">Адрес клиники</strong>
+                  <address class="contact__item-value">ул. Здоровья, д. 123, Москва, 101000</address>
+                </div>
+              </li>
+            </ul>
+
+            <div class="contact__image-wrapper">
+              <img class="contact__image" src="/src/assets/img/contact-img1.webp" alt="Врач клиники MindCare Clinic" width="540" height="256" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="contact__form-card">
+            <h3 class="contact__form-title">Отправить сообщение</h3>
+            <p class="contact__form-subtitle">Заполните форму ниже, и наш администратор свяжется с вами в ближайшее время.</p>
+
+            <form class="contact__form" data-contact-form>
+              <div class="contact__form-row">
+                <div class="contact__field">
+                  <label class="contact__label" for="contact-first-name">Имя</label>
+                  <input class="contact__input" id="contact-first-name" name="first_name" type="text" placeholder="Иван" required />
+                </div>
+
+                <div class="contact__field">
+                  <label class="contact__label" for="contact-last-name">Фамилия</label>
+                  <input class="contact__input" id="contact-last-name" name="last_name" type="text" placeholder="Иванов" required />
+                </div>
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="contact-email">Электронная почта</label>
+                <input class="contact__input" id="contact-email" name="email" type="email" placeholder="ivan.ivanov@example.ru" required />
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="contact-phone">Телефон</label>
+                <input class="contact__input" id="contact-phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required />
+              </div>
+
+              <div class="contact__field">
+                <label class="contact__label" for="contact-message">Сообщение</label>
+                <textarea class="contact__textarea" id="contact-message" name="message" placeholder="Расскажите, чем мы можем вам помочь..." required></textarea>
+              </div>
+
+              <button class="contact__submit" type="submit">Отправить сообщение</button>
+
+              <p class="contact__status" data-contact-status role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="footer__logo" href="./index.html">
+              <span class="footer__logo-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#icon-logo"></use>
+                </svg>
+              </span>
+              <span>MindCare Clinic</span>
+            </a>
+            <p class="footer__description">Бережная психиатрическая и психологическая помощь для душевного равновесия и счастливой жизни.</p>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Навигация</h3>
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="#hero">Главная</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#about">О нас</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#services">Услуги</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#testimonials">Отзывы</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Услуги</h3>
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="#services">Психиатрическая диагностика</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#services">Терапия и консультирование</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#services">Групповая терапия</a>
+              </li>
+              <li>
+                <a class="footer__link" href="#services">Кризисная помощь</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__heading">Контакты</h3>
+            <ul class="footer__list">
+              <li>
+                <a class="footer__link" href="tel:+74951234567">+7 (495) 123-45-67</a>
+              </li>
+              <li>
+                <a class="footer__link" href="mailto:contact@mindcareclinic.ru">contact@mindcareclinic.ru</a>
+              </li>
+              <li>
+                <address class="footer__address">
+                  ул. Здоровья, д. 123,
+                  <br />
+                  Москва, 101000
+                </address>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copyright">© 2026 MindCare Clinic. Все права защищены.</p>
+
+          <ul class="footer__legal">
+            <li>
+              <a class="footer__legal-link" href="#">Политика конфиденциальности</a>
+            </li>
+            <li>
+              <a class="footer__legal-link" href="#">Условия использования</a>
+            </li>
+            <li>
+              <a class="footer__legal-link" href="#">Защита медицинских данных</a>
+            </li>
+          </ul>
+
+          <span class="footer__dev">
+            Разработка сайта —
+            <a href="https://oneslug.github.io" target="_blank" rel="noopener noreferrer" title="Портфолио разработчика OneSluG">OneSluG</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <dialog class="modal" id="appointment-modal" aria-labelledby="appointment-modal-title">
+      <div class="modal__inner">
+        <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+          <svg class="icon" aria-hidden="true">
+            <use href="#icon-close"></use>
+          </svg>
+        </button>
+
+        <header class="modal__header">
+          <h2 class="modal__title" id="appointment-modal-title">Запись на консультацию</h2>
+          <p class="modal__subtitle">Оставьте ваши контакты, и мы подберём удобное время для очного или онлайн-приёма.</p>
+        </header>
+
+        <form class="modal__form" data-modal-form>
+          <div class="modal__field">
+            <label class="modal__label" for="modal-name">Ваше имя</label>
+            <input class="modal__input" id="modal-name" name="name" type="text" placeholder="Анна Смирнова" required />
+          </div>
+
+          <div class="modal__row">
+            <div class="modal__field">
+              <label class="modal__label" for="modal-phone">Телефон</label>
+              <input class="modal__input" id="modal-phone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" required />
+            </div>
+
+            <div class="modal__field">
+              <label class="modal__label" for="modal-date">Желаемая дата</label>
+              <input class="modal__input" id="modal-date" name="date" type="date" />
+            </div>
+          </div>
+
+          <div class="modal__field">
+            <label class="modal__label" for="modal-service">Направление</label>
+            <select class="modal__select" id="modal-service" name="service">
+              <option value="diagnostics">Психиатрическая диагностика</option>
+              <option value="therapy">Индивидуальная или семейная терапия</option>
+              <option value="group">Групповая терапия</option>
+              <option value="crisis">Кризисная помощь</option>
+            </select>
+          </div>
+
+          <div class="modal__field">
+            <label class="modal__label" for="modal-comment">Комментарий (необязательно)</label>
+            <textarea class="modal__textarea" id="modal-comment" name="comment" placeholder="Удобное время для звонка или формат приёма (очно / онлайн)"></textarea>
+          </div>
+
+          <button class="modal__submit" type="submit">Подтвердить запись</button>
+
+          <p class="modal__note">Гарантируем полную конфиденциальность ваших персональных данных.</p>
+
+          <p class="modal__status" data-modal-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "kitchen-project",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "dev:wp": "vite --mode wp",
+    "build:wp": "vite build --mode wp",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist",
+    "pack": "npx repomix"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.2.0",
+    "sass-embedded": "^1.83.0",
+    "sharp": "^0.33.5",
+    "svgo": "^3.3.2",
+    "vite": "^6.0.0",
+    "vite-plugin-full-reload": "^1.2.0",
+    "vite-plugin-image-optimizer": "^1.1.8",
+    "vite-plugin-svg-icons": "^2.0.1"
+  }
+}

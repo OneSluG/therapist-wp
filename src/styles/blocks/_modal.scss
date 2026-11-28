@@ -1,0 +1,219 @@
+@use "../config" as *;
+
+.modal {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  color: var(--color-dark);
+  background-color: var(--color-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-image);
+  box-shadow: 0 25px 50px -12px rgba(17, 24, 39, 0.25);
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    display 0.25s allow-discrete,
+    overlay 0.25s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 0.25s ease,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  &__inner {
+    position: relative;
+    padding: 36px 40px 40px;
+
+    @include mobile {
+      padding: 28px 24px 32px;
+    }
+
+    @include mobile-s {
+      padding: 24px 16px 28px;
+    }
+  }
+
+  &__close {
+    @include reset-button;
+    @include flex-center;
+    @include square(36px);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--color-gray);
+    background-color: #f3f4f6;
+    border-radius: 50%;
+    transition:
+      background-color var(--transition-duration),
+      color var(--transition-duration);
+
+    .icon {
+      --icon-size: 18px;
+    }
+
+    @include hover {
+      color: var(--color-dark);
+      background-color: #e5e7eb;
+    }
+
+    @include mobile-s {
+      top: 16px;
+      right: 16px;
+    }
+  }
+
+  &__header {
+    padding-right: 36px;
+    margin-bottom: 24px;
+  }
+
+  &__title {
+    margin-bottom: 8px;
+    font-size: rem(24);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-dark);
+
+    @include mobile {
+      font-size: rem(20);
+    }
+  }
+
+  &__subtitle {
+    font-size: rem(14);
+    line-height: 1.5;
+    color: var(--color-gray);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__label {
+    font-size: rem(13);
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+
+  &__input,
+  &__select,
+  &__textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: rem(14);
+    line-height: 1.4;
+    color: var(--color-dark);
+    background-color: #f3f4f6;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    outline: none;
+    transition:
+      border-color var(--transition-duration),
+      background-color var(--transition-duration),
+      box-shadow var(--transition-duration);
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+
+    &:focus {
+      background-color: var(--color-light);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(41, 156, 216, 0.15);
+    }
+  }
+
+  &__textarea {
+    min-height: 88px;
+    resize: vertical;
+  }
+
+  &__submit {
+    width: 100%;
+    margin-top: 4px;
+    padding: 14px 24px;
+    font-size: rem(15);
+    font-weight: 600;
+    color: var(--color-light);
+    background: linear-gradient(90deg, #299cd8 0%, #14b8a6 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+      opacity var(--transition-duration),
+      transform var(--transition-duration);
+
+    @include hover {
+      opacity: 0.92;
+    }
+
+    &:active {
+      transform: translateY(1px);
+    }
+  }
+
+  &__note {
+    font-size: rem(12);
+    line-height: 1.45;
+    text-align: center;
+    color: var(--color-gray-light);
+  }
+
+  &__status {
+    min-height: 20px;
+    font-size: rem(14);
+    font-weight: 500;
+    text-align: center;
+    color: #0d9488;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
